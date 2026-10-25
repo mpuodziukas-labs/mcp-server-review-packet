@@ -1,0 +1,16 @@
+| case | expected | got | rules | match |
+|---|---|---|---|---|
+| real | PASS | PASS | - | yes |
+| missing_tool | PASS | FAIL | tools | NO |
+| threat_no_control | FAIL | FAIL | controls | yes |
+| rec_no_nist | FAIL | FAIL | rec_nist | yes |
+| malformed_id | FAIL | FAIL | nist_ids | yes |
+| uncited_url | FAIL | FAIL | urls | yes |
+| verdict_no_scope | FAIL | FAIL | scope | yes |
+| unmarked_basis | FAIL | FAIL | basis | yes |
+| too_few_threats | FAIL | FAIL | min_threats | yes |
+| bad_capability | FAIL | FAIL | manifest | yes |
+| control_none_ok | PASS | PASS | - | yes |
+MISMATCH missing_tool expected PASS got FAIL rules tools
+cases: 10/11 match
+exit=1

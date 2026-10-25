@@ -1,0 +1,13 @@
+{
+  "real": {"expect": "PASS"},
+  "missing_tool": {"expect": "FAIL", "rule": "tools"},
+  "threat_no_control": {"expect": "FAIL", "rule": "controls"},
+  "rec_no_nist": {"expect": "FAIL", "rule": "rec_nist"},
+  "malformed_id": {"expect": "FAIL", "rule": "nist_ids"},
+  "uncited_url": {"expect": "FAIL", "rule": "urls"},
+  "verdict_no_scope": {"expect": "FAIL", "rule": "scope"},
+  "unmarked_basis": {"expect": "FAIL", "rule": "basis"},
+  "too_few_threats": {"expect": "FAIL", "rule": "min_threats"},
+  "bad_capability": {"expect": "FAIL", "rule": "manifest"},
+  "control_none_ok": {"expect": "PASS"}
+}

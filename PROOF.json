@@ -1,0 +1,101 @@
+{
+  "matched": 11,
+  "total": 11,
+  "cases": [
+    {
+      "case": "real",
+      "expected": "PASS",
+      "got": "PASS",
+      "rules": [],
+      "match": true
+    },
+    {
+      "case": "missing_tool",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "rules": [
+        "tools"
+      ],
+      "match": true
+    },
+    {
+      "case": "threat_no_control",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "rules": [
+        "controls"
+      ],
+      "match": true
+    },
+    {
+      "case": "rec_no_nist",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "rules": [
+        "rec_nist"
+      ],
+      "match": true
+    },
+    {
+      "case": "malformed_id",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "rules": [
+        "nist_ids"
+      ],
+      "match": true
+    },
+    {
+      "case": "uncited_url",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "rules": [
+        "urls"
+      ],
+      "match": true
+    },
+    {
+      "case": "verdict_no_scope",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "rules": [
+        "scope"
+      ],
+      "match": true
+    },
+    {
+      "case": "unmarked_basis",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "rules": [
+        "basis"
+      ],
+      "match": true
+    },
+    {
+      "case": "too_few_threats",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "rules": [
+        "min_threats"
+      ],
+      "match": true
+    },
+    {
+      "case": "bad_capability",
+      "expected": "FAIL",
+      "got": "FAIL",
+      "rules": [
+        "manifest"
+      ],
+      "match": true
+    },
+    {
+      "case": "control_none_ok",
+      "expected": "PASS",
+      "got": "PASS",
+      "rules": [],
+      "match": true
+    }
+  ]
+}
