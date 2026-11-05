@@ -2,6 +2,8 @@
 
 Proves: a complete AI tool security review of one public MCP server, with every claim sourced and the packet's own consistency machine-checked. Verify in 60s: `python3 evaluate.py`
 
+Where this fits: NIST AI RMF function MAP. Sources in SOURCES.md.
+
 ## The problem
 
 An agent that connects to an MCP server inherits whatever that server can do. A security review of the server usually exists as a document nobody can check: tools are missing from the permissions list, a threat has no stated control, a recommendation maps to no requirement, a source is cited that was never recorded. The reader has to trust the reviewer.
