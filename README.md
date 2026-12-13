@@ -21,7 +21,7 @@ It runs the checker over the real packet and over every planted case, prints a t
 For the full proof, with tests and mutants:
 
 ```
-python3 -m pip install pytest
+python3 -m pip install --require-hashes -r requirements-dev.txt
 bash run.sh
 ```
 
