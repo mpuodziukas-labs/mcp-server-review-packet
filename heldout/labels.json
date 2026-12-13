@@ -1,0 +1,19 @@
+{
+  "c01_threat_rows_reordered": "PASS",
+  "c02_threat_added_with_none_control": "PASS",
+  "c03_tool_confidence_low": "PASS",
+  "c04_verdict_reworded": "PASS",
+  "c05_nist_verify_added": "PASS",
+  "c06_heading_trailing_spaces": "PASS",
+  "h01_tool_empty_source_url": "FAIL",
+  "h02_tool_confidence_certain": "FAIL",
+  "h03_threat_basis_tbd": "FAIL",
+  "h04_nist_truncated_id": "FAIL",
+  "h05_threat_cites_unknown_rec": "FAIL",
+  "h06_nist_audit_mapped_to_access": "FAIL",
+  "h07_scope_claims_runtime_test": "FAIL",
+  "h08_manifest_url_unlisted": "FAIL",
+  "h09_duplicate_threat_id": "FAIL",
+  "h10_manifest_tool_no_heading": "FAIL",
+  "h11_verdict_conditions_removed": "FAIL"
+}

@@ -1,0 +1,22 @@
+{
+  "server": "@modelcontextprotocol/server-filesystem",
+  "version": "2.0.1",
+  "commit_at_read": "4cd1bbd022bd5fca52a66667af6fc53add75e025",
+  "retrieved": "2026-10-24",
+  "tools": [
+    {"name": "read_file", "params": ["path", "tail", "head"], "capability": "read", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/server.ts", "confidence": "CERTAIN"},
+    {"name": "read_text_file", "params": ["path", "head", "tail"], "capability": "read", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "read_media_file", "params": ["path"], "capability": "read", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "read_multiple_files", "params": ["paths"], "capability": "read", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "write_file", "params": ["path", "content"], "capability": "write", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "edit_file", "params": ["path", "edits", "dryRun"], "capability": "write", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "create_directory", "params": ["path"], "capability": "write", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "list_directory", "params": ["path"], "capability": "list", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "list_directory_with_sizes", "params": ["path", "sortBy"], "capability": "list", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "directory_tree", "params": ["path", "excludePatterns"], "capability": "list", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "move_file", "params": ["source", "destination"], "capability": "move", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "search_files", "params": ["path", "pattern", "excludePatterns"], "capability": "search", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "get_file_info", "params": ["path"], "capability": "read", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"},
+    {"name": "list_allowed_directories", "params": [], "capability": "list", "source_url": "https://github.com/modelcontextprotocol/servers/blob/main/src/filesystem/README.md", "confidence": "HIGH"}
+  ]
+}
