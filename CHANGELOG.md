@@ -1,0 +1,5 @@
+# Changelog
+
+| Date | Change |
+|---|---|
+| 2026-12-13 | Added a held-out set of 17 synthetic cases (heldout/, make_heldout.py), a runner (heldout.py) and its structure tests. Result recorded as 13/17 match in the README. The checker was not changed. |

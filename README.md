@@ -76,6 +76,10 @@ Each case is a directory under `cases/` holding only the files it changes. The r
 
 `mutants.py` copies the repository to a scratch directory, inserts an early return into one rule function, and runs that copy's `evaluate.py`. An unmodified copy must pass first. Each mutant is killed only if evaluate exits 1 and names the planted case for that rule as a mismatch. There is one mutant per rule, nine in all, and the run ends with `mutants: caught 9/9`. Copies are left in the directory given by `--tmp`, default the system temp directory. Nothing is removed.
 
+## Held-out result
+
+Held-out: 13/17 match (7/11 defective packets caught, 6/6 sound packets passed). Reproduce with `python3 heldout.py`. The 17 cases in `heldout/` were written and labelled before the checker was run on them, then run once; nothing was changed afterwards. The four misses are a requirement ID that is well formed but in the wrong family (h06), a scope that contradicts itself (h07), a duplicated threat ID (h09) and a removed Conditions section (h11). The checker has no rule for any of them.
+
 ## Honesty
 
 This is a static review of one version of one server at one commit. Nothing was run: no runtime testing, and the server was never started or contacted. The pages were read from the main branch on 2026-10-24 through a page-to-text summariser, not as raw files, so most details are MED confidence and are labelled so. The latest commit touching the server's directory at that time is recorded in SOURCES-CITED.md; a page may differ from that commit if the branch moved during the read. The author is not affiliated with the project. Findings are about defaults and configuration, not disclosed vulnerabilities. Nothing here was reported as a vulnerability because nothing found is one.
@@ -88,6 +92,7 @@ This is a static review of one version of one server at one commit. Nothing was 
 - The NIST mapping is judgment. Requirement titles were written from memory, the published document was not retrieved, and rows marked VERIFY are uncertain.
 - The review covers the server, not the client, the host or the model. Prompt injection is treated as a model behaviour assumption, not something tested.
 - One version only. A later release can change every row.
+- The 17 held-out cases are synthetic and author-written, by the same author as the rules, so they are not independent of the author's view of what a defect is. The labels are the author's judgement. The count is small, and the result is a rate on these cases only.
 
 ## Hostile review
 
