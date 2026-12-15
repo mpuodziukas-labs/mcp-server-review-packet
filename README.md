@@ -1,6 +1,6 @@
 # mcp-server-review-packet
 
-Proves: a complete AI tool security review of one public MCP server, with every claim sourced and the packet's own consistency machine-checked. Verify in 60s: `python3 evaluate.py`
+Shows: a complete AI tool security review of one public MCP server, with every claim sourced and the packet's own consistency machine-checked. Run it in 60s: `python3 evaluate.py`
 
 Where this fits: NIST AI RMF function MAP. Sources in SOURCES.md.
 
@@ -56,7 +56,7 @@ Standard library Python only. No network at run time. The server is never starte
 
 A missing or empty packet file exits 2, not 0. `evaluate.py` reads `cases/expected.json`, runs each case, and requires the failing rules to be exactly the expected one. `make_cases.py` builds the planted cases from the real packet and refuses to run if an edit no longer matches exactly once.
 
-## What each planted case proves
+## What each planted case shows
 
 Each case is a directory under `cases/` holding only the files it changes. The real packet and all cases are checked in one run.
 
@@ -97,7 +97,7 @@ This is a static review of one version of one server at one commit. Nothing was 
 ## Hostile review
 
 1. Is this a vulnerability report? No. It records default behaviour and configuration risk. The high residual items, such as a prompt-injected caller reading files in scope, follow from what a filesystem tool is for.
-2. Why trust the citations? You should not trust them blindly. The checker proves each URL is listed in the sources file, not that the page says what is claimed. The sources file states how the pages were read.
+2. Why trust the citations? You should not trust them blindly. The checker shows each URL is listed in the sources file, not that the page says what is claimed. The sources file states how the pages were read.
 3. Why is the verdict not stronger either way? The static evidence supports the path controls and does not support any claim about audit, confirmation or limits that was not found. Absence in a summary is weak evidence, so those rows are marked LOW or ASSUMED.
 4. Are the mutants a trick? Each one disables a single rule and must let its own planted case pass. A mutant that changed nothing would survive and fail the run. Rules with no planted case would be caught by a test that pairs every rule with a case.
 5. Does NIST 800-171 even apply? It applies to protecting controlled information in non-federal systems. It is used here as a familiar control vocabulary. Applying it is a decision for whoever owns that scope.
