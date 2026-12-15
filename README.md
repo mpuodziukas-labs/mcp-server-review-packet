@@ -10,6 +10,14 @@ An agent that connects to an MCP server inherits whatever that server can do. A 
 
 This packet reviews one real server, the reference filesystem server in the public modelcontextprotocol/servers repository, package version 2.0.1. Every statement about the server is marked as read from a cited source or assumed. A small checker then tests the packet against itself, so a reader can run one command and see that the review is internally consistent. A sibling repository, mcp-manifest-scan, scans manifests statically; this packet is a manual review and does not reuse its code.
 
+## Quickstart
+
+```sh
+make test
+```
+
+`make selftest` runs the planted-bug check: each planted bug must make the tests fail.
+
 ## Run it (60s)
 
 ```

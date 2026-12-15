@@ -9,3 +9,6 @@ regen:
 	$(PY) evaluate.py
 heldout:
 	$(PY) heldout.py
+
+.PHONY: selftest
+selftest: mutants  ## planted-bug run: every planted bug must be caught
