@@ -2,11 +2,33 @@
 
 Shows: a complete AI tool security review of one public MCP server, with every claim sourced and the packet's own consistency machine-checked. Run it in 60s: `python3 evaluate.py`
 
+<!-- if-then:begin sha=dcdd989f -->
+Checks one MCP server's review packet is internally consistent, not that it is true.
+
+| if | then | expect |
+|---|---|---|
+| you want to see nine planted packet faults each rejected and two clean controls pass | run `python3 evaluate.py` | exit 0, last lines below |
+
+```text
+| unmarked_basis | FAIL | FAIL | basis | yes |
+| too_few_threats | FAIL | FAIL | min_threats | yes |
+| bad_capability | FAIL | FAIL | manifest | yes |
+| control_none_ok | PASS | PASS | - | yes |
+cases: 11/11 match
+```
+
+| caught | limit |
+|---|---|
+| missing_tool FAIL as expected; threat_no_control FAIL as expected; uncited_url FAIL as expected; too_few_threats FAIL as expected; real PASS; control_none_ok PASS; cases: 11/11 match | The checker tests consistency, not truth. Several claims are marked ASSUMED, and the NIST mapping is judgment. Held-out score is 13/17, with 7/11 defective packets caught. |
+
+Exit 0 means these checks passed on this repo's own cases. It does not grade any other result.
+<!-- if-then:end -->
+
 Where this fits: NIST AI RMF function MAP. Sources in SOURCES.md.
 
 ## The problem
 
-An agent that connects to an MCP server inherits whatever that server can do. A security review of the server usually exists as a document nobody can check: tools are missing from the permissions list, a threat has no stated control, a recommendation maps to no requirement, a source is cited that was never recorded. The reader has to trust the reviewer.
+An agent that connects to an MCP server inherits whatever that server can do. A security review of the server usually exists as a document nobody can check. Tools are missing from the permissions list. A threat has no stated control. A recommendation maps to no requirement. A source is cited that was never recorded. The reader has to trust the reviewer.
 
 This packet reviews one real server, the reference filesystem server in the public modelcontextprotocol/servers repository, package version 2.0.1. Every statement about the server is marked as read from a cited source or assumed. A small checker then tests the packet against itself, so a reader can run one command and see that the review is internally consistent. A sibling repository, mcp-manifest-scan, scans manifests statically; this packet is a manual review and does not reuse its code.
 
@@ -86,11 +108,11 @@ Each case is a directory under `cases/` holding only the files it changes. The r
 
 ## Held-out result
 
-Held-out: 13/17 match (7/11 defective packets caught, 6/6 sound packets passed). Reproduce with `python3 heldout.py`. The 17 cases in `heldout/` were written and labelled before the checker was run on them, then run once; nothing was changed afterwards. The four misses are a requirement ID that is well formed but in the wrong family (h06), a scope that contradicts itself (h07), a duplicated threat ID (h09) and a removed Conditions section (h11). The checker has no rule for any of them.
+Held-out: 13/17 match (7/11 defective packets caught, 6/6 sound packets passed). Reproduce with `python3 heldout.py`. The 17 cases in `heldout/` were written and labelled before the checker was run on them, then run once; nothing was changed afterwards. The four misses are a requirement ID that is well formed but in the wrong family (h06) and a scope that contradicts itself (h07). The other two are a duplicated threat ID (h09) and a removed Conditions section (h11). The checker has no rule for any of them.
 
 ## Honesty
 
-This is a static review of one version of one server at one commit. Nothing was run: no runtime testing, and the server was never started or contacted. The pages were read from the main branch on 2026-10-24 through a page-to-text summariser, not as raw files, so most details are MED confidence and are labelled so. The latest commit touching the server's directory at that time is recorded in SOURCES-CITED.md; a page may differ from that commit if the branch moved during the read. The author is not affiliated with the project. Findings are about defaults and configuration, not disclosed vulnerabilities. Nothing here was reported as a vulnerability because nothing found is one.
+This is a static review of one version of one server at one commit. Nothing was run: no runtime testing, and the server was never started or contacted. The pages were read from the main branch on 2026-10-24 through a page-to-text summariser, not as raw files. So most details are MED confidence and are labelled so. The latest commit touching the server's directory at that time is recorded in SOURCES-CITED.md. A page may differ from that commit if the branch moved during the read. The author is not affiliated with the project. Findings are about defaults and configuration, not disclosed vulnerabilities. Nothing here was reported as a vulnerability because nothing found is one.
 
 ## Limitations
 
@@ -100,7 +122,7 @@ This is a static review of one version of one server at one commit. Nothing was 
 - The NIST mapping is judgment. Requirement titles were written from memory, the published document was not retrieved, and rows marked VERIFY are uncertain.
 - The review covers the server, not the client, the host or the model. Prompt injection is treated as a model behaviour assumption, not something tested.
 - One version only. A later release can change every row.
-- The 17 held-out cases are synthetic and author-written, by the same author as the rules, so they are not independent of the author's view of what a defect is. The labels are the author's judgement. The count is small, and the result is a rate on these cases only.
+- The 17 held-out cases are synthetic and author-written, by the same author as the rules. So they are not independent of the author's view of what a defect is. The labels are the author's judgement. The count is small, and the result is a rate on these cases only.
 
 ## Hostile review
 
